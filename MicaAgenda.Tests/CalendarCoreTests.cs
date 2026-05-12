@@ -1,6 +1,7 @@
 using MicaAgenda.App.Models;
 using MicaAgenda.App.Services;
 using Microsoft.Win32;
+using System.Windows;
 
 namespace MicaAgenda.Tests;
 
@@ -260,6 +261,16 @@ public sealed class CalendarCoreTests
     public void WindowEffects_ToDevicePixels_RoundsUpAndKeepsPositiveRegion(int value, double scale, int expected)
     {
         Assert.Equal(expected, WindowEffects.ToDevicePixels(value, scale));
+    }
+
+    [Fact]
+    public void MainWindow_CreateRoundedShellClip_MatchesShellSizeAndCornerRadius()
+    {
+        var clip = MicaAgenda.App.MainWindow.CreateRoundedShellClip(980, 680, 22);
+
+        Assert.Equal(new Rect(0, 0, 980, 680), clip.Rect);
+        Assert.Equal(22, clip.RadiusX);
+        Assert.Equal(22, clip.RadiusY);
     }
 
     [Fact]

@@ -97,8 +97,13 @@ public partial class MainWindow : Window
 
     private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        WindowEffects.ApplyRoundedRegion(this);
+        ApplyShellClip();
         UpdateYearScrollLimit();
+    }
+
+    private void Shell_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        ApplyShellClip();
     }
 
     private void Window_SourceInitialized(object sender, EventArgs e)
@@ -673,8 +678,24 @@ public partial class MainWindow : Window
 
         ApplyBackgroundResources(settings.BackgroundMode);
         Shell.BorderBrush = (Brush)Resources["WindowEdgeBrush"];
+        ApplyShellClip();
 
         WindowEffects.Apply(this, settings.BackgroundMode);
+    }
+
+    private void ApplyShellClip()
+    {
+        if (Shell.ActualWidth <= 0 || Shell.ActualHeight <= 0)
+        {
+            return;
+        }
+
+        Shell.Clip = CreateRoundedShellClip(Shell.ActualWidth, Shell.ActualHeight, Shell.CornerRadius.TopLeft);
+    }
+
+    internal static RectangleGeometry CreateRoundedShellClip(double width, double height, double radius)
+    {
+        return new RectangleGeometry(new Rect(0, 0, width, height), radius, radius);
     }
 
     private void ApplyBackgroundResources(CalendarBackgroundMode mode)
