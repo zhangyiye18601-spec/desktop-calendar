@@ -1,0 +1,12 @@
+bin/
+obj/
+DesktopCalendar.Publish/
+DesktopCalendar-v*.zip
+DesktopCalendar.UiTestAppData/
+DesktopCalendar.UiSmokeAppData/
+DesktopCalendar.ScreenshotAppData.*/
+*.user
+*.suo
+.vs/
+TestResults/
+*.log
