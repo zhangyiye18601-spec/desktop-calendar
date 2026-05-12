@@ -1,9 +1,9 @@
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
-using DesktopCalendar.App.Models;
+using MicaAgenda.App.Models;
 
-namespace DesktopCalendar.App.Services;
+namespace MicaAgenda.App.Services;
 
 public static class WindowEffects
 {

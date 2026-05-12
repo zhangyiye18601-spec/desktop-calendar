@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace DesktopCalendar.App.ViewModels;
+namespace MicaAgenda.App.ViewModels;
 
 public sealed class DayCellViewModel : ViewModelBase
 {
@@ -12,20 +12,20 @@ public sealed class DayCellViewModel : ViewModelBase
         bool isInCurrentMonth,
         bool isToday,
         IEnumerable<TaskItemViewModel> tasks,
-        IEnumerable<DesktopCalendar.App.Models.ChinaHoliday> holidays)
+        IEnumerable<MicaAgenda.App.Models.ChinaHoliday> holidays)
     {
         Date = date;
         IsInCurrentMonth = isInCurrentMonth;
         IsToday = isToday;
         Tasks = new ObservableCollection<TaskItemViewModel>(tasks);
-        Holidays = new ObservableCollection<DesktopCalendar.App.Models.ChinaHoliday>(holidays);
+        Holidays = new ObservableCollection<MicaAgenda.App.Models.ChinaHoliday>(holidays);
     }
 
     public DateOnly Date { get; }
     public bool IsInCurrentMonth { get; }
     public bool IsToday { get; }
     public ObservableCollection<TaskItemViewModel> Tasks { get; }
-    public ObservableCollection<DesktopCalendar.App.Models.ChinaHoliday> Holidays { get; }
+    public ObservableCollection<MicaAgenda.App.Models.ChinaHoliday> Holidays { get; }
     public string DayNumber => Date.Day.ToString();
     public string Header => $"{Date:MM月dd日}";
     public int CompletedCount => Tasks.Count(task => task.IsCompleted);

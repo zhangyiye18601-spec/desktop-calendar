@@ -1,4 +1,4 @@
-namespace DesktopCalendar.App.Models;
+namespace MicaAgenda.App.Models;
 
 public sealed class CalendarTask
 {

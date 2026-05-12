@@ -1,11 +1,11 @@
 using Microsoft.Win32;
 
-namespace DesktopCalendar.App.Services;
+namespace MicaAgenda.App.Services;
 
 public static class AutoStartService
 {
     internal const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    internal const string ValueName = "DesktopCalendar";
+    internal const string ValueName = "MicaAgenda";
 
     public static bool IsEnabled()
     {

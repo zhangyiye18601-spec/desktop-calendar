@@ -1,5 +1,10 @@
 bin/
 obj/
+MicaAgenda.Publish/
+MicaAgenda-v*.zip
+MicaAgenda.UiTestAppData/
+MicaAgenda.UiSmokeAppData/
+MicaAgenda.ScreenshotAppData.*/
 DesktopCalendar.Publish/
 DesktopCalendar-v*.zip
 DesktopCalendar.UiTestAppData/

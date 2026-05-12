@@ -1,6 +1,6 @@
-using DesktopCalendar.App.Models;
+using MicaAgenda.App.Models;
 
-namespace DesktopCalendar.App.ViewModels;
+namespace MicaAgenda.App.ViewModels;
 
 public sealed class TaskItemViewModel : ViewModelBase
 {

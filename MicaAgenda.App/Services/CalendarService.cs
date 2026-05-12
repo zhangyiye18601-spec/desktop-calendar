@@ -1,6 +1,6 @@
-using DesktopCalendar.App.Models;
+using MicaAgenda.App.Models;
 
-namespace DesktopCalendar.App.Services;
+namespace MicaAgenda.App.Services;
 
 public static class CalendarService
 {

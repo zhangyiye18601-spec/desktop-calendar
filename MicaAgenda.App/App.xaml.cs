@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace DesktopCalendar.App;
+namespace MicaAgenda.App;
 
 public partial class App : Application
 {

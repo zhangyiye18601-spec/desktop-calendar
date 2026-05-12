@@ -1,8 +1,8 @@
-# Desktop Calendar
+# MicaAgenda
 
-Windows desktop calendar widget with inline tasks, glass themes, China holidays, and autostart.
+Windows desktop agenda widget with inline tasks, Mica-style glass themes, China holidays, and autostart.
 
-`Desktop Calendar` 是一个面向 Windows 桌面的日历任务小工具。它可以像桌面挂件一样停留在屏幕上，支持透明、毛玻璃、暗色磨砂等背景风格，并允许你直接在日期格子里记录工作计划、标记完成和标记重要任务。
+`MicaAgenda` 是一个面向 Windows 桌面的日历任务小工具。它可以像桌面挂件一样停留在屏幕上，支持透明、毛玻璃、暗色磨砂等背景风格，并允许你直接在日期格子里记录工作计划、标记完成和标记重要任务。
 
 ![月视图主界面](docs/screenshots/month-view.png)
 
@@ -27,13 +27,13 @@ Windows desktop calendar widget with inline tasks, glass themes, China holidays,
 普通用户建议下载 GitHub Release 中的 Windows 压缩包：
 
 ```text
-DesktopCalendar-v0.1.0-win-x64.zip
+MicaAgenda-v0.1.0-win-x64.zip
 ```
 
 解压后双击运行：
 
 ```powershell
-DesktopCalendar.App.exe
+MicaAgenda.App.exe
 ```
 
 发布包是 `win-x64` 自包含版本，不需要单独安装 .NET 运行时。
@@ -74,19 +74,19 @@ DesktopCalendar.App.exe
 程序数据保存在当前 Windows 用户目录下：
 
 ```text
-%AppData%\DesktopCalendar
+%AppData%\MicaAgenda
 ```
 
 主要任务和设置文件：
 
 ```text
-%AppData%\DesktopCalendar\calendar-data.json
+%AppData%\MicaAgenda\calendar-data.json
 ```
 
 中国节假日缓存：
 
 ```text
-%AppData%\DesktopCalendar\china-holidays.json
+%AppData%\MicaAgenda\china-holidays.json
 ```
 
 ## 开机自启说明
@@ -109,25 +109,25 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Run
 运行测试：
 
 ```powershell
-dotnet test DesktopCalendar.Tests\DesktopCalendar.Tests.csproj
+dotnet test MicaAgenda.Tests\MicaAgenda.Tests.csproj
 ```
 
 Release 构建：
 
 ```powershell
-dotnet build DesktopCalendar.sln -c Release
+dotnet build MicaAgenda.sln -c Release
 ```
 
 生成 Windows x64 自包含发布目录：
 
 ```powershell
-dotnet publish DesktopCalendar.App\DesktopCalendar.App.csproj -c Release -r win-x64 --self-contained true -o DesktopCalendar.Publish
+dotnet publish MicaAgenda.App\MicaAgenda.App.csproj -c Release -r win-x64 --self-contained true -o MicaAgenda.Publish
 ```
 
 生成后的可执行文件：
 
 ```text
-DesktopCalendar.Publish\DesktopCalendar.App.exe
+MicaAgenda.Publish\MicaAgenda.App.exe
 ```
 
 ## 常见问题
@@ -138,7 +138,7 @@ DesktopCalendar.Publish\DesktopCalendar.App.exe
 
 ### 任务会上传到网络吗？
 
-不会。任务数据保存在本机 `%AppData%\DesktopCalendar\calendar-data.json`。
+不会。任务数据保存在本机 `%AppData%\MicaAgenda\calendar-data.json`。
 
 ### 节假日需要联网吗？
 
@@ -146,7 +146,7 @@ DesktopCalendar.Publish\DesktopCalendar.App.exe
 
 ### 可以复制给别人使用吗？
 
-可以。建议使用 Release 中的 `DesktopCalendar-v0.1.0-win-x64.zip`，解压后直接运行。
+可以。建议使用 Release 中的 `MicaAgenda-v0.1.0-win-x64.zip`，解压后直接运行。
 
 ## License
 

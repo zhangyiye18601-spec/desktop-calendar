@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace DesktopCalendar.App.ViewModels;
+namespace MicaAgenda.App.ViewModels;
 
 public sealed class RelayCommand : ICommand
 {

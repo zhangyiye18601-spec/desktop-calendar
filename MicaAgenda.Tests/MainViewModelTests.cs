@@ -1,7 +1,7 @@
-using DesktopCalendar.App.Models;
-using DesktopCalendar.App.ViewModels;
+using MicaAgenda.App.Models;
+using MicaAgenda.App.ViewModels;
 
-namespace DesktopCalendar.Tests;
+namespace MicaAgenda.Tests;
 
 public sealed class MainViewModelTests
 {

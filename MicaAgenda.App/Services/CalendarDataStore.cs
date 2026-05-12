@@ -2,9 +2,9 @@ using System.IO;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using DesktopCalendar.App.Models;
+using MicaAgenda.App.Models;
 
-namespace DesktopCalendar.App.Services;
+namespace MicaAgenda.App.Services;
 
 public sealed class CalendarDataStore
 {
@@ -25,7 +25,7 @@ public sealed class CalendarDataStore
     public static string GetDefaultPath()
     {
         var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        return Path.Combine(appData, "DesktopCalendar", "calendar-data.json");
+        return Path.Combine(appData, "MicaAgenda", "calendar-data.json");
     }
 
     public async Task<CalendarData> LoadAsync()

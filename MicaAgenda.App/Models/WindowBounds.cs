@@ -1,3 +1,3 @@
-namespace DesktopCalendar.App.Models;
+namespace MicaAgenda.App.Models;
 
 public sealed record WindowBounds(double Left, double Top, double Width, double Height);

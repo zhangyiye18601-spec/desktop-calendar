@@ -1,8 +1,8 @@
-using DesktopCalendar.App.Models;
-using DesktopCalendar.App.Services;
+using MicaAgenda.App.Models;
+using MicaAgenda.App.Services;
 using Microsoft.Win32;
 
-namespace DesktopCalendar.Tests;
+namespace MicaAgenda.Tests;
 
 public sealed class CalendarCoreTests
 {
@@ -55,7 +55,7 @@ public sealed class CalendarCoreTests
     [Fact]
     public async Task CalendarDataStore_RoundTripsTasksAndSettings()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"desktop-calendar-{Guid.NewGuid():N}.json");
+        var path = Path.Combine(Path.GetTempPath(), $"mica-agenda-{Guid.NewGuid():N}.json");
         var store = new CalendarDataStore(path);
         var data = new CalendarData
         {
@@ -114,7 +114,7 @@ public sealed class CalendarCoreTests
     [Fact]
     public async Task CalendarDataStore_LoadsLegacyTaskWithImportantDefaultFalse()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"desktop-calendar-legacy-{Guid.NewGuid():N}.json");
+        var path = Path.Combine(Path.GetTempPath(), $"mica-agenda-legacy-{Guid.NewGuid():N}.json");
         var json = """
             {
               "Settings": {
@@ -159,7 +159,7 @@ public sealed class CalendarCoreTests
     [Fact]
     public async Task CalendarDataStore_MapsLegacyClearBorderBackgroundToNone()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"desktop-calendar-clear-border-{Guid.NewGuid():N}.json");
+        var path = Path.Combine(Path.GetTempPath(), $"mica-agenda-clear-border-{Guid.NewGuid():N}.json");
         var json = """
             {
               "Settings": {
@@ -194,10 +194,10 @@ public sealed class CalendarCoreTests
     public void AutoStartService_WritesAndRemovesCurrentUserRunValue()
     {
         var id = Guid.NewGuid().ToString("N");
-        var parentPath = $@"Software\DesktopCalendar.Tests\{id}";
+        var parentPath = $@"Software\MicaAgenda.Tests\{id}";
         var runPath = $@"{parentPath}\Run";
-        var valueName = "DesktopCalendarTest";
-        var executablePath = @"C:\Apps\DesktopCalendar\DesktopCalendar.App.exe";
+        var valueName = "MicaAgendaTest";
+        var executablePath = @"C:\Apps\MicaAgenda\MicaAgenda.App.exe";
 
         try
         {
@@ -227,7 +227,7 @@ public sealed class CalendarCoreTests
     [Fact]
     public async Task ChinaHolidayService_RoundTripsCacheAndProvidesEmbedded2026Holidays()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"desktop-calendar-holidays-{Guid.NewGuid():N}.json");
+        var path = Path.Combine(Path.GetTempPath(), $"mica-agenda-holidays-{Guid.NewGuid():N}.json");
         var service = new ChinaHolidayService(path);
         var cache = new ChinaHolidayCache
         {

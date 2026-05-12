@@ -3,9 +3,9 @@ using System.Net.Http;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using DesktopCalendar.App.Models;
+using MicaAgenda.App.Models;
 
-namespace DesktopCalendar.App.Services;
+namespace MicaAgenda.App.Services;
 
 public sealed class ChinaHolidayService
 {
@@ -33,7 +33,7 @@ public sealed class ChinaHolidayService
     public static string GetDefaultCachePath()
     {
         var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        return Path.Combine(appData, "DesktopCalendar", "china-holidays.json");
+        return Path.Combine(appData, "MicaAgenda", "china-holidays.json");
     }
 
     public async Task<IReadOnlyList<ChinaHoliday>> LoadCachedOrEmbeddedAsync(int year)

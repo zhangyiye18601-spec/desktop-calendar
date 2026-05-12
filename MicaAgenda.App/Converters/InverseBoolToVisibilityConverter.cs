@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 
-namespace DesktopCalendar.App.Converters;
+namespace MicaAgenda.App.Converters;
 
 public sealed class InverseBoolToVisibilityConverter : IValueConverter
 {

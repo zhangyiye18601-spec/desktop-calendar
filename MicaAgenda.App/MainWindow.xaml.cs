@@ -5,11 +5,11 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
-using DesktopCalendar.App.Models;
-using DesktopCalendar.App.Services;
-using DesktopCalendar.App.ViewModels;
+using MicaAgenda.App.Models;
+using MicaAgenda.App.Services;
+using MicaAgenda.App.ViewModels;
 
-namespace DesktopCalendar.App;
+namespace MicaAgenda.App;
 
 public partial class MainWindow : Window
 {

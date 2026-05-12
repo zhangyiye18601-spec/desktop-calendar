@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace DesktopCalendar.App.ViewModels;
+namespace MicaAgenda.App.ViewModels;
 
 public abstract class ViewModelBase : INotifyPropertyChanged
 {

@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
-using DesktopCalendar.App.Models;
-using DesktopCalendar.App.Services;
+using MicaAgenda.App.Models;
+using MicaAgenda.App.Services;
 
-namespace DesktopCalendar.App.ViewModels;
+namespace MicaAgenda.App.ViewModels;
 
 public sealed class MainViewModel : ViewModelBase
 {
