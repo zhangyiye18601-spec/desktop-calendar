@@ -112,6 +112,35 @@ public sealed class CalendarCoreTests
     }
 
     [Fact]
+    public async Task CalendarDataStore_SerializesRapidSavesAndKeepsReadableTaskData()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"mica-agenda-rapid-save-{Guid.NewGuid():N}.json");
+        var store = new CalendarDataStore(path);
+        var saves = Enumerable.Range(0, 24)
+            .Select(index => store.SaveAsync(new CalendarData
+            {
+                Tasks =
+                [
+                    new CalendarTask
+                    {
+                        Id = Guid.CreateVersion7(),
+                        Date = new DateOnly(2026, 5, 12),
+                        Title = $"快速保存任务 {index:D2}",
+                        CreatedAt = new DateTimeOffset(2026, 5, 12, 9, index, 0, TimeSpan.Zero)
+                    }
+                ]
+            }));
+
+        await Task.WhenAll(saves);
+        var loaded = await store.LoadAsync();
+
+        var task = Assert.Single(loaded.Tasks);
+        Assert.StartsWith("快速保存任务 ", task.Title);
+
+        File.Delete(path);
+    }
+
+    [Fact]
     public async Task CalendarDataStore_LoadsLegacyTaskWithImportantDefaultFalse()
     {
         var path = Path.Combine(Path.GetTempPath(), $"mica-agenda-legacy-{Guid.NewGuid():N}.json");
@@ -222,6 +251,15 @@ public sealed class CalendarCoreTests
             Registry.CurrentUser.DeleteSubKey(runPath, false);
             Registry.CurrentUser.DeleteSubKey(parentPath, false);
         }
+    }
+
+    [Theory]
+    [InlineData(22, 1, 22)]
+    [InlineData(22, 1.25, 28)]
+    [InlineData(0, 1.5, 1)]
+    public void WindowEffects_ToDevicePixels_RoundsUpAndKeepsPositiveRegion(int value, double scale, int expected)
+    {
+        Assert.Equal(expected, WindowEffects.ToDevicePixels(value, scale));
     }
 
     [Fact]

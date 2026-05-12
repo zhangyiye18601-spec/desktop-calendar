@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     private bool _isApplyingSettings;
     private bool _fitWindowToContentQueued;
     private bool _settingsAppliedToWindow;
+    private bool _closeAfterSaveRequested;
 
     public MainWindow()
     {
@@ -81,16 +82,22 @@ public partial class MainWindow : Window
 
     private async void Window_Closing(object? sender, CancelEventArgs e)
     {
-        if (_viewModel is not null)
+        if (_viewModel is null || _closeAfterSaveRequested)
         {
-            _cellHeightSaveTimer.Stop();
-            SaveCurrentViewBounds();
-            await SaveAsync();
+            return;
         }
+
+        e.Cancel = true;
+        _cellHeightSaveTimer.Stop();
+        SaveCurrentViewBounds();
+        await SaveAsync();
+        _closeAfterSaveRequested = true;
+        Close();
     }
 
     private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
     {
+        WindowEffects.ApplyRoundedRegion(this);
         UpdateYearScrollLimit();
     }
 

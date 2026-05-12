@@ -16,6 +16,7 @@ public sealed class CalendarDataStore
     };
 
     private readonly string _path;
+    private readonly SemaphoreSlim _saveGate = new(1, 1);
 
     public CalendarDataStore(string? path = null)
     {
@@ -43,14 +44,39 @@ public sealed class CalendarDataStore
 
     public async Task SaveAsync(CalendarData data)
     {
-        var directory = Path.GetDirectoryName(_path);
-        if (!string.IsNullOrWhiteSpace(directory))
-        {
-            Directory.CreateDirectory(directory);
-        }
+        await _saveGate.WaitAsync();
+        var temporaryPath = $"{_path}.{Guid.NewGuid():N}.tmp";
 
-        await using var stream = File.Create(_path);
-        await JsonSerializer.SerializeAsync(stream, data, JsonOptions);
+        try
+        {
+            var directory = Path.GetDirectoryName(_path);
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            await using (var stream = new FileStream(
+                temporaryPath,
+                FileMode.CreateNew,
+                FileAccess.Write,
+                FileShare.None,
+                bufferSize: 4096,
+                FileOptions.WriteThrough | FileOptions.Asynchronous))
+            {
+                await JsonSerializer.SerializeAsync(stream, data, JsonOptions);
+            }
+
+            File.Move(temporaryPath, _path, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(temporaryPath))
+            {
+                File.Delete(temporaryPath);
+            }
+
+            _saveGate.Release();
+        }
     }
 
     private static void Normalize(CalendarData data)
