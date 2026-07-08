@@ -150,4 +150,4 @@ MicaAgenda.Publish\MicaAgenda.App.exe
 
 ## License
 
-This project is released under the [MIT License](LICENSE).
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
